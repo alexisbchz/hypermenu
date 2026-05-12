@@ -154,11 +154,29 @@ func DefaultDirs() []string {
 }
 
 // Load scans the given directories (or DefaultDirs() if none) for TTF/OTF
-// files and builds a font database.
+// files and builds a font database. Results are cached on disk and reused
+// when the font directories' mtimes haven't changed.
 func Load(dirs ...string) (*DB, error) {
 	if len(dirs) == 0 {
 		dirs = DefaultDirs()
 	}
+	fp := fingerprintDirs(dirs)
+	if path, err := indexPath(); err == nil {
+		if db, err := loadIndex(path, fp); err == nil && db != nil {
+			return db, nil
+		}
+	}
+	db, err := scan(dirs)
+	if err != nil {
+		return nil, err
+	}
+	if path, err := indexPath(); err == nil {
+		_ = saveIndex(path, fp, db)
+	}
+	return db, nil
+}
+
+func scan(dirs []string) (*DB, error) {
 	db := &DB{byFam: make(map[string][]*FontInfo)}
 	for _, d := range dirs {
 		if _, err := os.Stat(d); err != nil {
@@ -189,41 +207,37 @@ func Load(dirs ...string) (*DB, error) {
 }
 
 func readFontInfo(path string) *FontInfo {
-	data, err := os.ReadFile(path)
-	if err != nil {
+	fam, sub, ok := readNameTable(path)
+	if !ok {
 		return nil
-	}
-	f, err := sfnt.Parse(data)
-	if err != nil {
-		return nil
-	}
-	var buf sfnt.Buffer
-	fam, err := f.Name(&buf, sfnt.NameIDFamily)
-	if err != nil || fam == "" {
-		return nil
-	}
-	sub, _ := f.Name(&buf, sfnt.NameIDSubfamily)
-
-	slant := 0
-	weight := 400
-	lowSub := strings.ToLower(sub)
-	if strings.Contains(lowSub, "italic") || strings.Contains(lowSub, "oblique") {
-		slant = 1
-	}
-	if strings.Contains(lowSub, "bold") {
-		weight = 700
-	}
-	if strings.Contains(lowSub, "light") {
-		weight = 300
 	}
 	return &FontInfo{
 		Path:      path,
 		Family:    fam,
 		SubFamily: sub,
-		Weight:    weight,
-		Slant:     slant,
-		font:      f,
+		Weight:    weightFromSubfamily(sub),
+		Slant:     slantFromSubfamily(sub),
 	}
+}
+
+func weightFromSubfamily(sub string) int {
+	low := strings.ToLower(sub)
+	switch {
+	case strings.Contains(low, "bold"):
+		return 700
+	case strings.Contains(low, "light"):
+		return 300
+	default:
+		return 400
+	}
+}
+
+func slantFromSubfamily(sub string) int {
+	low := strings.ToLower(sub)
+	if strings.Contains(low, "italic") || strings.Contains(low, "oblique") {
+		return 1
+	}
+	return 0
 }
 
 // Match returns the best font matching the pattern, or nil if none was found.
