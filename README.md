@@ -27,3 +27,8 @@ To use as a program launcher (drop-in replacement for `dmenu_run` in i3, etc.):
 ```bash
 hypermenu_run
 ```
+
+## License
+
+[MIT](./LICENSE)
+
