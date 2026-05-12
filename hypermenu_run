@@ -1,0 +1,7 @@
+#!/bin/sh
+# hypermenu_run — list executables on $PATH and run the chosen one.
+IFS=:
+find $PATH -maxdepth 1 -executable -printf '%f\n' 2>/dev/null \
+	| sort -u \
+	| hypermenu "$@" \
+	| ${SHELL:-"/bin/sh"} &
