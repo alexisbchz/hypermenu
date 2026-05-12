@@ -6,7 +6,7 @@ import (
 	"encoding/binary"
 	"fmt"
 
-	"hypermenu/internal/xproto"
+	"github.com/alexisbchz/hypermenu/internal/xproto"
 )
 
 // Screen describes one Xinerama monitor.

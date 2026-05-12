@@ -8,8 +8,8 @@ import (
 	"image"
 	"image/color"
 
-	"hypermenu/internal/fontcfg"
-	"hypermenu/internal/xproto"
+	"github.com/alexisbchz/hypermenu/internal/fontcfg"
+	"github.com/alexisbchz/hypermenu/internal/xproto"
 )
 
 // Color scheme indices, matching dmenu's enum.

@@ -1,4 +1,4 @@
-module hypermenu
+module github.com/alexisbchz/hypermenu
 
 go 1.26.3
 

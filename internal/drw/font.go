@@ -12,7 +12,7 @@ import (
 	"golang.org/x/image/font/sfnt"
 	"golang.org/x/image/math/fixed"
 
-	"hypermenu/internal/fontcfg"
+	"github.com/alexisbchz/hypermenu/internal/fontcfg"
 )
 
 // Font is a sized scalable font.

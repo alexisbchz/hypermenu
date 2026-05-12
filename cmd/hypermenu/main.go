@@ -6,7 +6,7 @@ import (
 	"os"
 	"strconv"
 
-	"hypermenu/internal/menu"
+	"github.com/alexisbchz/hypermenu/internal/menu"
 )
 
 const version = "hypermenu-0.1.0 (dmenu-5.4 compatible)"
