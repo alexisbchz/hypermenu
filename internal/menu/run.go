@@ -8,11 +8,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/alexisbchz/hypermenu/internal/drw"
-	"github.com/alexisbchz/hypermenu/internal/fontcfg"
-	"github.com/alexisbchz/hypermenu/internal/keysym"
-	"github.com/alexisbchz/hypermenu/internal/xinerama"
-	"github.com/alexisbchz/hypermenu/internal/xproto"
+	"github.com/alexisbchz/hyperx/drw"
+	"github.com/alexisbchz/hyperx/fontcfg"
+	"github.com/alexisbchz/hyperx/keysym"
+	"github.com/alexisbchz/hyperx/xinerama"
+	"github.com/alexisbchz/hyperx/xproto"
 )
 
 const maxText = 4096 // matches dmenu's BUFSIZ-ish ceiling
